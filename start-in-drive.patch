@@ -13,3 +13,18 @@ diff --git a/app/src/main/java/com/owncloud/android/ui/activity/FileDisplayActiv
          if (file == null) {
              file = storageManager.getFileByPath(OCFile.ROOT_PATH)
          }
+diff --git a/app/src/main/java/com/owncloud/android/ui/fragment/OCFileListFragment.java b/app/src/main/java/com/owncloud/android/ui/fragment/OCFileListFragment.java
+--- a/app/src/main/java/com/owncloud/android/ui/fragment/OCFileListFragment.java
++++ b/app/src/main/java/com/owncloud/android/ui/fragment/OCFileListFragment.java
+@@ -1520,7 +1520,11 @@ public class OCFileListFragment extends ExtendedListFragment implements
+             if (mFile != null) {
+                 directory = mFile;
+             } else {
+-                directory = storageManager.getFileByPath(ROOT_PATH);
++                // custom: start in /Drive/, fall back to root folder
++                directory = storageManager.getFileByPath("/Drive/");
++                if (directory == null) {
++                    directory = storageManager.getFileByPath(ROOT_PATH);
++                }
+             }
+         }
