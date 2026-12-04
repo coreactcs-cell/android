@@ -1,0 +1,15 @@
+diff --git a/app/src/main/java/com/owncloud/android/ui/activity/FileDisplayActivity.kt b/app/src/main/java/com/owncloud/android/ui/activity/FileDisplayActivity.kt
+--- a/app/src/main/java/com/owncloud/android/ui/activity/FileDisplayActivity.kt
++++ b/app/src/main/java/com/owncloud/android/ui/activity/FileDisplayActivity.kt
+@@ -3021,7 +3021,10 @@ class FileDisplayActivity :
+             }
+         }
+ 
+-        // fall back to root folder
++        // custom: start in /Drive/, fall back to root folder
++        if (file == null) {
++            file = storageManager.getFileByPath("/Drive/")
++        }
+         if (file == null) {
+             file = storageManager.getFileByPath(OCFile.ROOT_PATH)
+         }
