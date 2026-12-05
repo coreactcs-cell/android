@@ -6,9 +6,9 @@ diff --git a/app/src/main/java/com/owncloud/android/ui/activity/FileDisplayActiv
          }
  
 -        // fall back to root folder
-+        // custom: start in /Drive/, fall back to root folder
++        // custom: start in /01-Chris/, fall back to root folder
 +        if (file == null) {
-+            file = storageManager.getFileByPath("/Drive/")
++            file = storageManager.getFileByPath("/01-Chris/")
 +        }
          if (file == null) {
              file = storageManager.getFileByPath(OCFile.ROOT_PATH)
@@ -21,8 +21,8 @@ diff --git a/app/src/main/java/com/owncloud/android/ui/fragment/OCFileListFragme
                  directory = mFile;
              } else {
 -                directory = storageManager.getFileByPath(ROOT_PATH);
-+                // custom: start in /Drive/, fall back to root folder
-+                directory = storageManager.getFileByPath("/Drive/");
++                // custom: start in /01-Chris/, fall back to root folder
++                directory = storageManager.getFileByPath("/01-Chris/");
 +                if (directory == null) {
 +                    directory = storageManager.getFileByPath(ROOT_PATH);
 +                }
